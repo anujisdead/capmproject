@@ -7,7 +7,9 @@ http://localhost:4004/odata/v4/cat-service/ProductSrv
  
 ### Get first 10 records
 http://localhost:4004/odata/v4/cat-service/ProductSrv?$top=10
- 
+ ### get all orders and item details
+http://localhost:4004/odata/v4/cat-service/PurchaseOrderSrv?$expand=Items
+ Authorization: Basic Viewer: viewer 
 ### Skip first 10 records and show next 10 records
 http://localhost:4004/odata/v4/cat-service/ProductSrv?$skip=10&$top=10
  

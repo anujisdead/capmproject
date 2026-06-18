@@ -1,0 +1,73 @@
+{
+  "xsappname": "poapp",
+  "tenant-mode": "dedicated",
+
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.view",
+      "description": "Display access"
+    },
+    {
+      "name": "$XSAPPNAME.admin",
+      "description": "Admin access"
+    }
+  ],
+
+  "attributes": [
+    {
+      "name": "myCountry",
+      "description": "Country of the user",
+      "valueType": "string"
+    }
+  ],
+
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "Viewer role template",
+      "scope-references": [
+        "$XSAPPNAME.view"
+      ],
+      "attribute-references": [
+        "myCountry"
+      ]
+    },
+    {
+      "name": "Admin",
+      "description": "Admin role template",
+      "scope-references": [
+        "$XSAPPNAME.admin"
+      ]
+    }
+  ],
+
+  "role-collections": [
+    {
+      "name": "ViewerCollection",
+      "description": "Viewer role collection",
+      "role-template-references": [
+        "$XSAPPNAME.Viewer"
+      ]
+    },
+    {
+      "name": "AdminCollection",
+      "description": "Admin role collection",
+      "role-template-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    }
+  ],
+
+  "authorities": [
+    "$ACCEPT_GRANTED_AUTHORITIES"
+  ],
+
+  "oauth2-configuration": {
+    "token-validity": 3600,
+    "redirect-uris": [
+      "https://*.cfapps.eu10.hana.ondemand.com/**"
+    ]
+  },
+
+  "xsenableasyncservice": true
+}

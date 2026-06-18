@@ -1,0 +1,19 @@
+{
+  "welcomeFile": "/purchaseorderapp/webapp/index.html",
+  "authenticationMethod": "route",
+  "sessionTimeout": 300,
+  "routes": [
+    {
+      "source": "^/purchaseorderapp/webapp/(.*)$",
+      "target": "$1",
+      "localDir": "purchaseorderapp/webapp",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/odata/v4/(.*)$",
+      "target": "/odata/v4/$1",
+      "destination": "srv-api",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
